@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+    <h2>Leaderboard</h2>
+    <p>Rankings are based on your best score per problem.</p>
+</section>
+
+{% if rows %}
+    <table class="card-table">
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>User</th>
+                <th>Total Score</th>
+                <th>Problems Scored</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ row.username }}</td>
+                    <td>{{ row.total_score }}</td>
+                    <td>{{ row.solved_count }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No leaderboard data yet. Submit solutions to start ranking.</p>
+{% endif %}
+{% endblock %}

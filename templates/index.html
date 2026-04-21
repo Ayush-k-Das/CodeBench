@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h2>Sharpen your coding with real test-based judging</h2>
+        <p>Solve problems, submit code in multiple languages, and climb the leaderboard with your best scores.</p>
+    </div>
+    <div class="hero-actions">
+        {% if session_user %}
+            <a class="btn primary" href="{{ url_for('my_submissions') }}">View My Submissions</a>
+        {% else %}
+            <a class="btn primary" href="{{ url_for('register') }}">Get Started</a>
+        {% endif %}
+        <a class="btn" href="{{ url_for('leaderboard') }}">View Leaderboard</a>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <h3>{{ problems|length }}</h3>
+        <p>Problems</p>
+    </article>
+    <article class="stat-card">
+        <h3>{{ total_users }}</h3>
+        <p>Users</p>
+    </article>
+    <article class="stat-card">
+        <h3>{{ total_submissions }}</h3>
+        <p>Total Submissions</p>
+    </article>
+    <article class="stat-card">
+        <h3>{{ accepted_submissions }}</h3>
+        <p>Accepted Submissions</p>
+    </article>
+</section>
+
+<section class="split-grid">
+    <div class="panel">
+        <div class="panel-head">
+            <h3>Problem Set</h3>
+        </div>
+        {% if problems %}
+            <ul class="problem-list">
+                {% for problem in problems %}
+                    <li>
+                        <a href="{{ url_for('problem_detail', problem_id=problem.id) }}">{{ problem.title }}</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No problems yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="panel">
+        <div class="panel-head">
+            <h3>Top Performers</h3>
+            <a href="{{ url_for('leaderboard') }}">See all</a>
+        </div>
+        {% if top_users %}
+            <table class="mini-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>User</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in top_users %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ row.username }}</td>
+                            <td>{{ row.total_score }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>No leaderboard entries yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

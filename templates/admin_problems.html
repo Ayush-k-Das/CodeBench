@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin: Problems</h2>
+<p><a href="{{ url_for('create_problem') }}">Create New Problem</a></p>
+{% if problems %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for problem in problems %}
+                <tr>
+                    <td>{{ problem.id }}</td>
+                    <td>{{ problem.title }}</td>
+                    <td>{{ problem.created_at }}</td>
+                    <td>
+                        <form method="post" action="{{ url_for('delete_problem', problem_id=problem.id) }}">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No problems created yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Create Problem</h2>
+<form method="post">
+    <label>Title</label>
+    <input name="title" required>
+
+    <label>Statement</label>
+    <textarea name="statement" rows="10" required></textarea>
+
+    <label>Testcases JSON</label>
+    <textarea name="testcases_json" rows="12" required>[
+  {"input": "1 2\n", "output": "3\n"},
+  {"input": "10 20\n", "output": "30\n"}
+]</textarea>
+    <button type="submit">Create Problem</button>
+</form>
+{% endblock %}

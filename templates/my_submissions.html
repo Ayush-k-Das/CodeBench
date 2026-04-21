@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Submissions</h2>
+{% if submissions %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Problem</th>
+                <th>Language</th>
+                <th>Status</th>
+                <th>Score</th>
+                <th>When</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for submission in submissions %}
+                <tr>
+                    <td><a href="{{ url_for('submission_detail', submission_id=submission.id) }}">{{ submission.id }}</a></td>
+                    <td>{{ submission.problem.title }}</td>
+                    <td>{{ submission.language }}</td>
+                    <td>{{ submission.status }}</td>
+                    <td>{{ submission.score }}</td>
+                    <td>{{ submission.created_at }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No submissions yet.</p>
+{% endif %}
+{% endblock %}

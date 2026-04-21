@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Submission #{{ submission.id }}</h2>
+<p><strong>Problem:</strong> {{ submission.problem.title }}</p>
+<p><strong>Language:</strong> {{ submission.language }}</p>
+<p><strong>Status:</strong> {{ submission.status }}</p>
+<p><strong>Score:</strong> {{ submission.score }}</p>
+<p><strong>Summary:</strong> {{ submission.summary }}</p>
+
+<h3>Per-Testcase Results</h3>
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Passed</th>
+            <th>Runtime (ms)</th>
+            <th>Error</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for result in submission.results %}
+            <tr>
+                <td>{{ result.testcase_index }}</td>
+                <td>{{ "Yes" if result.passed else "No" }}</td>
+                <td>{{ result.runtime_ms }}</td>
+                <td><pre>{{ result.error_message }}</pre></td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
